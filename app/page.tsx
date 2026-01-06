@@ -3,10 +3,8 @@
 import React, { useState, useEffect } from 'react';
 
 export default function MishTeeDeliveryDashboard() {
-  // State to manage the pulsing animation for the "Online" status
   const [pulseOpacity, setPulseOpacity] = useState(1);
 
-  // Effect to toggle opacity every 800ms to simulate a CSS keyframe pulse
   useEffect(() => {
     const interval = setInterval(() => {
       setPulseOpacity((prev) => (prev === 1 ? 0.4 : 1));
@@ -15,10 +13,9 @@ export default function MishTeeDeliveryDashboard() {
   }, []);
 
   // ---------------------------------------------------------
-  // INLINE STYLES CONFIGURATION
+  // STYLE CONFIGURATION (Typed for TypeScript)
   // ---------------------------------------------------------
-  const styles = {
-    // Outer container to center the mobile view on desktop screens
+  const styles: { [key: string]: React.CSSProperties } = {
     container: {
       fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
       backgroundColor: '#f0f2f5',
@@ -29,7 +26,6 @@ export default function MishTeeDeliveryDashboard() {
       padding: '20px',
       boxSizing: 'border-box',
     },
-    // The actual mobile app frame
     mobileWrapper: {
       width: '100%',
       maxWidth: '500px',
@@ -42,7 +38,6 @@ export default function MishTeeDeliveryDashboard() {
       flexDirection: 'column',
       position: 'relative',
     },
-    // Top Header
     header: {
       padding: '20px 24px',
       display: 'flex',
@@ -56,11 +51,10 @@ export default function MishTeeDeliveryDashboard() {
       height: 'auto',
       objectFit: 'contain',
     },
-    // Status Badge (Green Pill)
     statusBadge: {
       display: 'flex',
       alignItems: 'center',
-      backgroundColor: '#e8f5e9', // Light green bg
+      backgroundColor: '#e8f5e9',
       padding: '6px 12px',
       borderRadius: '20px',
       border: '1px solid #c8e6c9',
@@ -68,11 +62,11 @@ export default function MishTeeDeliveryDashboard() {
     statusDot: {
       width: '8px',
       height: '8px',
-      backgroundColor: '#2e7d32', // Dark green dot
+      backgroundColor: '#2e7d32',
       borderRadius: '50%',
       marginRight: '8px',
       transition: 'opacity 0.8s ease-in-out',
-      opacity: pulseOpacity, // Dynamic opacity for pulsing
+      opacity: pulseOpacity,
     },
     statusText: {
       color: '#2e7d32',
@@ -81,7 +75,6 @@ export default function MishTeeDeliveryDashboard() {
       textTransform: 'uppercase',
       letterSpacing: '0.5px',
     },
-    // Main Scrollable Content
     mainContent: {
       padding: '24px',
       flex: 1,
@@ -89,13 +82,12 @@ export default function MishTeeDeliveryDashboard() {
       flexDirection: 'column',
       gap: '24px',
     },
-    // Title Section
     titleSection: {
       textAlign: 'center',
       marginTop: '10px',
     },
     appTitle: {
-      color: '#ff6600', // MishTee Orange
+      color: '#ff6600',
       fontSize: '22px',
       fontWeight: '800',
       margin: '0 0 8px 0',
@@ -104,14 +96,13 @@ export default function MishTeeDeliveryDashboard() {
     subTitle: {
       color: '#666',
       fontSize: '14px',
-      margin: 0,
+      margin: '0',
     },
-    // Task Card
     card: {
       backgroundColor: '#fff',
       borderRadius: '16px',
       padding: '24px',
-      boxShadow: '0 8px 30px rgba(0,0,0,0.06)', // Soft elevation
+      boxShadow: '0 8px 30px rgba(0,0,0,0.06)',
       border: '1px solid #f5f5f5',
     },
     cardHeader: {
@@ -138,7 +129,6 @@ export default function MishTeeDeliveryDashboard() {
       marginBottom: '20px',
       lineHeight: '1.3',
     },
-    // Detail Rows (Icon + Text)
     detailRow: {
       display: 'flex',
       alignItems: 'flex-start',
@@ -164,7 +154,6 @@ export default function MishTeeDeliveryDashboard() {
       fontWeight: '600',
       color: '#333',
     },
-    // Primary Button
     actionButton: {
       width: '100%',
       backgroundColor: '#ff6600',
@@ -175,11 +164,10 @@ export default function MishTeeDeliveryDashboard() {
       fontSize: '16px',
       fontWeight: '700',
       cursor: 'pointer',
-      marginTop: 'auto', // Pushes to bottom
+      marginTop: 'auto',
       boxShadow: '0 4px 15px rgba(255, 102, 0, 0.25)',
       transition: 'transform 0.1s active',
     },
-    // Bottom Navigation Bar
     bottomNav: {
       borderTop: '1px solid #f0f0f0',
       padding: '16px 30px',
@@ -191,7 +179,7 @@ export default function MishTeeDeliveryDashboard() {
     navItem: {
       fontSize: '24px',
       cursor: 'pointer',
-      opacity: 0.4, // Greyed out inactive
+      opacity: 0.4,
       filter: 'grayscale(100%)',
     },
     activeNavItem: {
